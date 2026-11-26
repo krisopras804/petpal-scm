@@ -125,20 +125,6 @@ export default function Index({ pets = [], applications = [] }: IndexProps) {
     );
   };
 
-  // 1. TAMBAHAN BARU: Ubah status menjadi Terverifikasi menggunakan router.put()
-  const handleVerifyApplication = (id: string) => {
-    router.put(
-      `/adoptions/${id}`,
-      {
-        status: 'Terverifikasi',
-        instruction: 'Pengajuan adopsi Anda telah terverifikasi oleh tim shelter.',
-      },
-      {
-        preserveScroll: true,
-      }
-    );
-  };
-
   // Hapus pengajuan adopsi menggunakan router.delete() Inertia
   const handleDeleteApplication = (id: string) => {
     if (confirm('Yakin ingin menghapus pengajuan adopsi ini?')) {
@@ -148,14 +134,12 @@ export default function Index({ pets = [], applications = [] }: IndexProps) {
     }
   };
 
-  // 2. TAMBAHAN BARU: Warna badge hijau untuk status 'Terverifikasi'
   const getStatusBadgeStyle = (status: ApplicationStatus) => {
     switch (status) {
-      case 'Terverifikasi':
-      case 'Disetujui':
-        return 'bg-emerald-50 text-emerald-600';
       case 'Jadwal Wawancara':
         return 'bg-blue-50 text-blue-600';
+      case 'Disetujui':
+        return 'bg-emerald-50 text-emerald-600';
       case 'Tahap Verifikasi':
         return 'bg-amber-50 text-amber-600';
       default:
@@ -366,7 +350,7 @@ export default function Index({ pets = [], applications = [] }: IndexProps) {
                           <p className="text-[11px] text-gray-400 mt-1">{app.date}</p>
                         </div>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-3">
                           <span
                             className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusBadgeStyle(
                               app.status
@@ -374,17 +358,6 @@ export default function Index({ pets = [], applications = [] }: IndexProps) {
                           >
                             {app.status}
                           </span>
-
-                          {/* 3. TAMBAHAN BARU: Tombol Verifikasi */}
-                          {app.status !== 'Terverifikasi' && (
-                            <button
-                              onClick={() => handleVerifyApplication(app.id)}
-                              className="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold transition-colors"
-                            >
-                              Verifikasi
-                            </button>
-                          )}
-
                           <button
                             onClick={() => handleDeleteApplication(app.id)}
                             title="Hapus pengajuan"
@@ -413,6 +386,20 @@ export default function Index({ pets = [], applications = [] }: IndexProps) {
               )}
             </div>
           )}
+
+          {/* Footer & Informasi Kontak Shelter */}
+          <footer className="mt-12 pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-gray-500">
+            <div className="flex items-center gap-2">
+              <PawPrint className="w-4 h-4 text-orange-500" />
+              <span className="font-semibold text-gray-700">PetPal Shelter Network</span>
+              <span>• © 2026 Platform Adopsi Hewan</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-4">
+              <span>Email: halo@petpal.id</span>
+              <span>WhatsApp Shelter: 0812-3456-7890</span>
+              <span>Jam Operasional: 08.00 – 17.00 WIB</span>
+            </div>
+          </footer>
         </main>
 
         <PetDetailModal
